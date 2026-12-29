@@ -9,6 +9,14 @@ Unofficial Arch Linux packaging for the remote-only [Hermes Light desktop](https
 
 Review the recipe before installing either variant. The desktop does not include an Agent.
 
+## Canary status
+
+<!-- status -->
+Awaiting verification.
+<!-- status -->
+
+Checks every six hours; full tests for new candidates, changes on AUR, manual runs and weekly regressions. The badge reflects the latest workflow, not necessarily a new build. A verified candidate is not an AUR release.
+
 ## Verification
 
 Native x86_64 and aarch64 runners check the Canary feeds, Git tag, hashes, license, ELF, install stamp, package files and pacman installation. A disposable user starts the installed desktop under Xvfb with GPU and Chromium sandbox disabled **for CI only**. A nonblank screenshot is a smoke check, not a login, Wayland or live gateway test. No personal profile or server is used. AUR publication is separate from verification.

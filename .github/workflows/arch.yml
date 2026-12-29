@@ -1,13 +1,33 @@
 name: Arch verification
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 2,8,14,20 * * *'
+    - cron: '13 5 * * 0'
 permissions:
   contents: read
 concurrency:
   group: native-arch
   cancel-in-progress: false
 jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      full: ${{ steps.probe.outputs.full }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: probe
+        env:
+          PERIODIC: ${{ github.event.schedule }}
+        run: |
+          /usr/bin/python3 -c 'import yaml' || sudo apt-get install -y python3-yaml
+          /usr/bin/python3 probe.py --api >> "$GITHUB_OUTPUT"
   native:
+    needs: probe
+    if: needs.probe.outputs.full == 'yes'
     strategy:
       fail-fast: false
       matrix:
@@ -17,14 +37,48 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - run: bash native.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: ${{ matrix.arch }}
           path: results/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+  report:
+    needs: [probe, native]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.probe.result == 'failure' || needs.probe.outputs.full == 'yes') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: needs.native.result == 'success'
+        with:
+          path: input
+      - name: Validate results
+        env:
+          RESULT: ${{ needs.native.result }}
+        run: |
+          /usr/bin/python3 -c 'import yaml' || sudo apt-get install -y python3-yaml
+          if [[ $RESULT == success ]]; then
+            /usr/bin/python3 report.py --api
+          else
+            /usr/bin/python3 report.py --failed
+          fi
+      - name: Commit status and verified recipes only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md reports packages/hermes-light-canary-bin 2>/dev/null || git add -- README.md reports
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Report native Arch verification [skip ci]'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
