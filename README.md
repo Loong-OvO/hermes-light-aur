@@ -12,7 +12,11 @@ Review the recipe before installing either variant. The desktop does not include
 ## Canary status
 
 <!-- status -->
-Awaiting verification.
+**1.1.2.r20261229064713-1** · verified candidate, not published · [tested 2026-12-29 11:16 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52508471329)
+
+[Latest passing report](reports/latest.md) · [JSON](reports/latest.json) · [ARM screenshot](reports/aarch64.webp)
+
+![Last passing x86_64 smoke test](reports/x86_64.webp)
 <!-- status -->
 
 Checks every six hours; full tests for new candidates, changes on AUR, manual runs and weekly regressions. The badge reflects the latest workflow, not necessarily a new build. A verified candidate is not an AUR release.
