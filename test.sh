@@ -2,6 +2,8 @@
 set -euo pipefail
 if [[ $(uname -m) == aarch64 ]]; then
   printf '%s\n' 'Server = https://fl.us.mirror.archlinuxarm.org/$arch/$repo' > /etc/pacman.d/mirrorlist
+  # Docker on ARM lacks Landlock. Keep alpm user and package signature checks.
+  sed -i '/^\[options\]/a DisableSandboxFilesystem' /etc/pacman.conf
   pacman-key --init
   pacman-key --populate archlinuxarm
   pacman -Sy --noconfirm archlinuxarm-keyring

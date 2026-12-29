@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$HOME"
-hermes-light-canary --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=x >app.log 2>&1 &
+hermes-light-canary --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=x11 >app.log 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 for _ in {1..45}; do
