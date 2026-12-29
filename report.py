@@ -27,10 +27,14 @@ else:
     r = json.loads((a/'report.json').read_text())
     require(all(r[k]==v for k,v in data.items()),'metadata changed')
     tip = run('git','ls-remote',AUR,'refs/heads/master').split()[0]
-    require(r['prior']==tip and re.fullmatch('[a-f0-9]{40}', tip),'AUR moved')
+    published = os.getenv('PUBLISHED')
+    require((published or r['prior'])==tip and re.fullmatch('[a-f0-9]{40}', tip),'AUR moved')
     previous = r['previous']
     require(re.fullmatch(r'[0-9.]+\.r\d{14}',previous),'bad version')
     state = 'already on AUR' if previous==version else 'verified candidate, not published'
+    if published:
+        state = 'published and verified on AUR'
+        previous = version
     status = f'**{version}-1** · {state} · [tested {now}]({url})'
     out = Path('packages')/NAME
     out.mkdir(exist_ok=True)

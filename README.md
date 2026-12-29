@@ -23,7 +23,7 @@ Checks every six hours; full tests for new candidates, changes on AUR, manual ru
 
 ## Verification
 
-Native x86_64 and aarch64 runners check the Canary feeds, Git tag, hashes, license, ELF, install stamp, package files and pacman installation. A disposable user starts the installed desktop under Xvfb with GPU and Chromium sandbox disabled **for CI only**. A nonblank screenshot is a smoke check, not a login, Wayland or live gateway test. No personal profile or server is used. AUR publication is separate from verification.
+Native x86_64 and aarch64 runners check the Canary feeds, Git tag, hashes, license, ELF, install stamp, package files and pacman installation. A disposable user starts the installed desktop under Xvfb with GPU and Chromium sandbox disabled **for CI only**. A nonblank screenshot is a smoke check, not a login, Wayland or live gateway test. No personal profile or server is used. Publication is off unless `AUR_PUBLISH=enabled` on the repository. A separate job reconstructs both files before the optional push. After a non-forced push it checks the remote revision. If a push is interrupted, inspect the AUR tip before retrying. Only the Canary variant can be published.
 
 ## License
 
