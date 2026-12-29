@@ -1,0 +1,18 @@
+# Hermes Light AUR
+
+Unofficial Arch Linux packaging for the remote-only [Hermes Light desktop](https://github.com/NousResearch/hermes-agent). Not affiliated with Nous Research.
+
+[![Arch verification](https://github.com/Loong-OvO/hermes-light-aur/actions/workflows/arch.yml/badge.svg)](https://github.com/Loong-OvO/hermes-light-aur/actions/workflows/arch.yml)
+
+- [hermes-light-canary-bin](https://aur.archlinux.org/packages/hermes-light-canary-bin) — repackaged Linux Canary binaries. Updates are managed by pacman, not Electron.
+- [hermes-light-git](https://aur.archlinux.org/packages/hermes-light-git) — build from upstream main (`paru -Syu --devel`). No automatic AUR version bumps.
+
+Review the recipe before installing either variant. The desktop does not include an Agent.
+
+## Verification
+
+Native x86_64 and aarch64 runners check the Canary feeds, Git tag, hashes, license, ELF, install stamp, package files and pacman installation. A disposable user starts the installed desktop under Xvfb with GPU and Chromium sandbox disabled **for CI only**. A nonblank screenshot is a smoke check, not a login, Wayland or live gateway test. No personal profile or server is used. AUR publication is separate from verification.
+
+## License
+
+Automation: MIT. Package recipes: 0BSD as marked. Upstream software remains under its own license.
