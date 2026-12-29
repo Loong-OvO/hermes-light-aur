@@ -1,6 +1,6 @@
 # Latest successful Canary test
 
-**1.1.2.r20261229064713-1** · verified candidate, not published · [tested 2026-12-29 11:16 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52508471329)
+**1.1.2.r20261229064713-1** · verified candidate, not published · [tested 2026-12-29 11:21 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52509282216)
 
 AUR at check: `1.1.1.r20261226064437-1` · `d5235c22e380a3f8620cf9468db6395bed7ca250`
 
