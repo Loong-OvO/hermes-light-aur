@@ -7,11 +7,11 @@
   "commit": "958a682d22feafc6d93a7037f24b51b8128f000a",
   "date": "20261229064713",
   "version": "1.1.2.r20261229064713",
-  "aur": "1.1.1.r20261226064437",
-  "aur_commit": "d5235c22e380a3f8620cf9468db6395bed7ca250",
-  "checked": "2026-12-29 11:21 UTC",
-  "run": "https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52509282216",
-  "state": "verified candidate, not published",
+  "aur": "1.1.2.r20261229064713",
+  "aur_commit": "5c3d41f9f3152cbc089228099ac345b3243c510c",
+  "checked": "2026-12-29 11:53 UTC",
+  "run": "https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52514351601",
+  "state": "published and verified on AUR",
   "platforms": {
     "x86_64": {
       "url": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261229T064713Z-v1.1.2/HermesLight-1.1.2_canary.20261229T064713Z-linux-x86_64.AppImage",

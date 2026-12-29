@@ -1,8 +1,8 @@
 # Latest successful Canary test
 
-**1.1.2.r20261229064713-1** · verified candidate, not published · [tested 2026-12-29 11:21 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52509282216)
+**1.1.2.r20261229064713-1** · published and verified on AUR · [tested 2026-12-29 11:53 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52514351601)
 
-AUR at check: `1.1.1.r20261226064437-1` · `d5235c22e380a3f8620cf9468db6395bed7ca250`
+AUR at check: `1.1.2.r20261229064713-1` · `5c3d41f9f3152cbc089228099ac345b3243c510c`
 
 [Upstream source](https://github.com/NousResearch/hermes-agent/commit/958a682d22feafc6d93a7037f24b51b8128f000a) · `958a682d22feafc6d93a7037f24b51b8128f000a`
 
