@@ -14,7 +14,7 @@ url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.en
 last = report/'latest.json'
 old = json.loads(last.read_text()) if last.exists() else {}
 if '--failed' in sys.argv:
-    status = f'**Verification failed** · [{now}]({url}). Last successful results below are historical.'
+    status = f'**Verification failed** | [{now}]({url}). Last successful results below are historical.'
     (report/'attempt.md').write_text(status+'\n')
 else:
     data, files = metadata()
@@ -35,7 +35,7 @@ else:
     if published:
         state = 'published and verified on AUR'
         previous = version
-    status = f'**{version}-1** · {state} · [tested {now}]({url})'
+    status = f'**{version}-1** | {state} | [tested {now}]({url})'
     out = Path('packages')/NAME
     out.mkdir(exist_ok=True)
     (out/'PKGBUILD').write_text(recipe)
@@ -43,8 +43,8 @@ else:
     require(len(info)<16000 and info.startswith('pkgbase = '+NAME) and f'pkgver = {version}\n' in info,'bad .SRCINFO')
     (out/'.SRCINFO').write_text(info)
     summary = dict(data,version=version,aur=previous,aur_commit=tip,checked=now,run=url,state=state,platforms={})
-    lines = ['# Latest successful Canary test',status, f'AUR at check: `{previous}-1` · `{tip}`',
-             f"[Upstream source](https://github.com/NousResearch/hermes-agent/commit/{data['commit']}) · `{data['commit']}`",
+    lines = ['# Latest successful Canary test',status, f'AUR at check: `{previous}-1` | `{tip}`',
+             f"[Upstream source](https://github.com/NousResearch/hermes-agent/commit/{data['commit']}) | `{data['commit']}`",
              'Both targets passed checksum, ELF, stamp, repack, installation, launcher, desktop, icon, library and Xvfb frame checks. This does not test a live Gateway.']
     for arch, (path, _, _) in files.items():
         src=Path('input')/arch
@@ -54,11 +54,11 @@ else:
         require(len(versions)<1024 and re.fullmatch(r'[a-zA-Z0-9 .:_+@~\n-]+',versions),'bad package list')
         (report/(arch+'.webp')).write_bytes(image)
         summary['platforms'][arch]=dict(url=HOST+path,packages=versions.splitlines(),image_sha256=hashlib.sha256(image).hexdigest())
-        lines += [f'## {arch}',f'[AppImage]({HOST+path}) · SHA-512: `{data["sha_"+arch]}`',f'```text\n{versions}\n```',f'![{arch}]({arch}.webp)']
+        lines += [f'## {arch}',f'[AppImage]({HOST+path}) | SHA-512: `{data["sha_"+arch]}`',f'```text\n{versions}\n```',f'![{arch}]({arch}.webp)']
     last.write_text(json.dumps(summary,indent=2)+'\n')
     (report/'latest.md').write_text('\n\n'.join(lines)+'\n')
     (report/'attempt.md').write_text(status+'\n')
     old=summary
 if old:
-    status+='\n\n[Latest passing report](reports/latest.md) · [JSON](reports/latest.json) · [ARM screenshot](reports/aarch64.webp)\n\n![Last passing x86_64 smoke test](reports/x86_64.webp)'
+    status+='\n\n[Latest passing report](reports/latest.md) | [JSON](reports/latest.json) | [ARM screenshot](reports/aarch64.webp)\n\n![Last passing x86_64 smoke test](reports/x86_64.webp)'
 readme.write_text(start+marker+'\n'+status+'\n'+marker+end)

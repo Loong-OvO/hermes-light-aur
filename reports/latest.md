@@ -1,16 +1,16 @@
 # Latest successful Canary test
 
-**1.1.2.r20261229064713-1** · published and verified on AUR · [tested 2026-12-29 11:53 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52514351601)
+**1.1.2.r20261229064713-1** | published and verified on AUR | [tested 2026-12-29 11:53 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52514351601)
 
-AUR at check: `1.1.2.r20261229064713-1` · `5c3d41f9f3152cbc089228099ac345b3243c510c`
+AUR at check: `1.1.2.r20261229064713-1` | `5c3d41f9f3152cbc089228099ac345b3243c510c`
 
-[Upstream source](https://github.com/NousResearch/hermes-agent/commit/958a682d22feafc6d93a7037f24b51b8128f000a) · `958a682d22feafc6d93a7037f24b51b8128f000a`
+[Upstream source](https://github.com/NousResearch/hermes-agent/commit/958a682d22feafc6d93a7037f24b51b8128f000a) | `958a682d22feafc6d93a7037f24b51b8128f000a`
 
 Both targets passed checksum, ELF, stamp, repack, installation, launcher, desktop, icon, library and Xvfb frame checks. This does not test a live Gateway.
 
 ## x86_64
 
-[AppImage](https://hermes-assets.nousresearch.com/releases/tag/canary.20261229T064713Z-v1.1.2/HermesLight-1.1.2_canary.20261229T064713Z-linux-x86_64.AppImage) · SHA-512: `a68c521fb2d478c5b3a185b7440427ef7342c0bac0791806c198871e37dd15e2ddd39ee6f5c97b086e1d9720a7ca7c3fda7e6b2f602013218685c26983c9c446`
+[AppImage](https://hermes-assets.nousresearch.com/releases/tag/canary.20261229T064713Z-v1.1.2/HermesLight-1.1.2_canary.20261229T064713Z-linux-x86_64.AppImage) | SHA-512: `a68c521fb2d478c5b3a185b7440427ef7342c0bac0791806c198871e37dd15e2ddd39ee6f5c97b086e1d9720a7ca7c3fda7e6b2f602013218685c26983c9c446`
 
 ```text
 hermes-light-canary-bin 1.1.2.r20261229064713-1
@@ -23,7 +23,7 @@ xorg-server-xvfb 26.1.0-5
 
 ## aarch64
 
-[AppImage](https://hermes-assets.nousresearch.com/releases/tag/canary.20261229T064713Z-v1.1.2/HermesLight-1.1.2_canary.20261229T064713Z-linux-arm64.AppImage) · SHA-512: `ec58f895e31cc88d25fd2815109f0500c83a74edcd7586c3a8ff81b371838931da6417f5d43012c8d7e57e8d9d995150ccd57a83dc55d873ea96de3bc53396b6`
+[AppImage](https://hermes-assets.nousresearch.com/releases/tag/canary.20261229T064713Z-v1.1.2/HermesLight-1.1.2_canary.20261229T064713Z-linux-arm64.AppImage) | SHA-512: `ec58f895e31cc88d25fd2815109f0500c83a74edcd7586c3a8ff81b371838931da6417f5d43012c8d7e57e8d9d995150ccd57a83dc55d873ea96de3bc53396b6`
 
 ```text
 hermes-light-canary-bin 1.1.2.r20261229064713-1
