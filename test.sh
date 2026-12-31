@@ -12,7 +12,7 @@ pacman -Syu --needed --noconfirm base-devel python-yaml git 7zip desktop-file-ut
 useradd -m builder
 chown -R builder:builder /ci
 cd /ci
-runuser -u builder -- python check.py --api
+runuser -u builder -- python check.py
 pacman -U --noconfirm test.pkg.tar.zst
 pacman -Qk hermes-light-canary-bin
 exe='/opt/hermes-light-canary/Hermes Light Canary'
