@@ -12,7 +12,7 @@ Review the recipe before installing either variant. The desktop does not include
 ## Canary status
 
 <!-- status -->
-**1.1.2.r20261230064714-1** | published and verified on AUR | [tested 2026-12-30 09:53 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52724851811)
+**Verification failed** | [2026-12-31 11:51 UTC](https://github.com/Loong-OvO/hermes-light-aur/actions/runs/52959206189). Last successful results below are historical.
 
 [Latest passing report](reports/latest.md) | [JSON](reports/latest.json) | [ARM screenshot](reports/aarch64.webp)
 
