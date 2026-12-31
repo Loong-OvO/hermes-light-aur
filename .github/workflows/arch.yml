@@ -24,7 +24,7 @@ jobs:
           PERIODIC: ${{ github.event.schedule }}
         run: |
           /usr/bin/python3 -c 'import yaml' || sudo apt-get install -y python3-yaml
-          /usr/bin/python3 probe.py --api >> "$GITHUB_OUTPUT"
+          /usr/bin/python3 probe.py >> "$GITHUB_OUTPUT"
   native:
     needs: probe
     if: needs.probe.outputs.full == 'yes'
@@ -66,7 +66,7 @@ jobs:
       - id: prepare
         run: |
           /usr/bin/python3 -c 'import yaml' || sudo apt-get install -y python3-yaml
-          /usr/bin/python3 prepare_release.py --api
+          /usr/bin/python3 prepare_release.py
       - id: push
         if: vars.AUR_PUBLISH == 'enabled' && steps.prepare.outputs.changed == 'true'
         env:
@@ -93,7 +93,7 @@ jobs:
         run: |
           /usr/bin/python3 -c 'import yaml' || sudo apt-get install -y python3-yaml
           if [[ $RESULT == success ]]; then
-            /usr/bin/python3 report.py --api
+            /usr/bin/python3 report.py
           else
             /usr/bin/python3 report.py --failed
           fi
